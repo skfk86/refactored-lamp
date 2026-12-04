@@ -638,7 +638,7 @@ function syncList(){ var i=cvList.findIndex(function(c){return c.id===cv.id;}); 
 
 /* ═══════════════════════════ 7) شاشة الاشتراك (Paywall) ═══════════════════════════ */
 var selPlan='yearly', pwReason='';
-var REASONS={ tpl:'هذا القالب حصري لمشتركي برو', cvlimit:'وصلت للحد المجاني ('+CFG.freeCvLimit+' سير)', notelimit:'وصلت للحد المجاني من الملاحظات', letters:'هذا الخطاب متاح لمشتركي برو', notes:'هذا القالب متاح لمشتركي برو', analyzer:'التحليل الكامل متاح لمشتركي برو', phrases:'مكتبة العبارات الكاملة متاحة لمشتركي برو', custom:'تخصيص الألوان متاح لمشتركي برو', export:'التصدير متاح لمشتركي برو' };
+var REASONS={ tpl:'هذا القالب حصري لمشتركي برو', cvlimit:'وصلت للحد المجاني ('+CFG.freeCvLimit+' سير)', notelimit:'وصلت للحد المجاني من الملاحظات', letters:'هذا الخطاب متاح لمشتركي برو', notes:'هذا القالب متاح لمشتركي برو', analyzer:'التحليل الكامل متاح لمشتركي برو', phrases:'مكتبة العبارات الكاملة متاحة لمشتركي برو', custom:'تخصيص الألوان متاح لمشتركي برو', export:'التصدير متاح لمشتركي برو', english:'السيرة بالإنجليزية متاحة لمشتركي برو' };
 window.openPaywall=function(reason){ pwReason=reason||''; G('s-pro'); };
 function price(k){ return storePrices[k] || CFG.fallbackPrice[k]; }
 function renderPro(){
@@ -650,11 +650,12 @@ function renderPro(){
     ['sticky_note_2',NT.length+' قالب ملاحظات ذكية','تحضير مقابلات، متتبع وظائف، خطط...'],
     ['insights','محلل السيرة ATS الكامل','نصائح دقيقة ترفع فرص قبولك'],
     ['auto_awesome','مكتبة العبارات الاحترافية','ملخصات وإنجازات جاهزة لـ'+Object.keys(PH).length+' مجالات'],
+    ['translate','السيرة بالإنجليزية','للشركات والمنظمات وفرص الخليج'],
     ['palette','تخصيص ألوان القوالب','اجعل سيرتك فريدة بهويتك'],
     ['all_inclusive','سير وملاحظات بلا حدود','بدلاً من '+CFG.freeCvLimit+' سير و'+CFG.freeNoteLimit+' ملاحظات'],
     ['verified','تصدير بدون علامة مائية','PDF و Word بمظهر احترافي نظيف']
   ];
-  var cmp=[['قوالب السيرة','5 + 25 بإعلان','الكل ('+T.length+')'],['قوالب الخطابات','3',''+LT.length],['قوالب الملاحظات','3',''+NT.length],['عدد السير',''+CFG.freeCvLimit,'∞'],['محلل ATS','النتيجة فقط','كامل'],['العبارات الجاهزة','محدودة','كاملة'],['تخصيص الألوان','✕','✓'],['العلامة المائية','موجودة','بدون'],['الإعلانات','موجودة','بدون']];
+  var cmp=[['قوالب السيرة','5 + 25 بإعلان','الكل ('+T.length+')'],['قوالب الخطابات','3',''+LT.length],['قوالب الملاحظات','3',''+NT.length],['عدد السير',''+CFG.freeCvLimit,'∞'],['محلل ATS','النتيجة فقط','كامل'],['العبارات الجاهزة','محدودة','كاملة'],['السيرة بالإنجليزية','✕','✓'],['تخصيص الألوان','✕','✓'],['العلامة المائية','موجودة','بدون'],['الإعلانات','موجودة','بدون']];
   var head = '<div class="pw-hero"><div class="pw-crown">'+ic('workspace_premium','fi')+'</div><h1>سيرة برو</h1><p>'+(pwReason&&REASONS[pwReason]&&!act?'<b style="color:#f6d58e">'+REASONS[pwReason]+'</b><br>':'')+'كل ما تحتاجه للحصول على وظيفة أحلامك<br>في تطبيق واحد — بخصوصية تامة وبدون إنترنت</p></div>';
   if(act){
     el.innerHTML = head + '<div class="pw-active">'+ic('verified','fi').replace('">','" style="font-size:36px;display:block;margin:0 auto 6px">')+'<b>أنت مشترك في سيرة برو 🎉</b><div style="font-size:12px">'+planLabel(p)+(p.expires?' — صالح حتى '+fmtDate(p.expires):' — يتجدد تلقائياً عبر Google Play')+'</div></div>'
