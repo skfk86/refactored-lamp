@@ -758,9 +758,6 @@ function inject(){
   // المعاينة: لوحة تخصيص الألوان
   var cp=$('cv-prv');
   if(cp){ var cu=document.createElement('div'); cu.id='cust'; cu.className='cust'; cp.parentNode.insertBefore(cu, cp); }
-
-  // تحديث نصوص قديمة تذكر 30 قالب
-  document.querySelectorAll('#s-landing *, #s-home *').forEach(function(n){ if(n.childNodes.length===1 && n.firstChild.nodeType===3 && /30 قالب/.test(n.textContent)) n.textContent=n.textContent.replace('30 قالب', T.length+' قالب'); });
 }
 window.proRenderNotes=renderNotes;
 
