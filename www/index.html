@@ -557,9 +557,9 @@ textarea.fld{resize:none}
 <div id="m-ad" class="modal"><div class="msh"><div class="mhdl"></div>
 <div style="text-align:center;padding:0 10px 4px">
   <div style="font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;color:var(--p);margin-bottom:4px" id="ad-tpl-name">فتح القالب</div>
-  <div style="font-size:12px;color:var(--onv);margin-bottom:18px">شاهد الإعلان لفتح هذا القالب مجاناً</div>
+  <div style="font-size:12px;color:var(--onv);margin-bottom:18px">انتظر قليلاً لفتح هذا القالب مجاناً</div>
   <div style="background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border-radius:14px;padding:20px 16px;margin-bottom:18px;border:1px solid #c7d7fd;position:relative">
-    <div style="position:absolute;top:8px;right:8px;background:#4285f4;color:white;font-size:9px;padding:2px 6px;border-radius:4px;font-family:'Tajawal',sans-serif">إعلان</div>
+    <div style="position:absolute;top:8px;right:8px;background:var(--p);color:white;font-size:9px;padding:2px 6px;border-radius:4px;font-family:'Tajawal',sans-serif">فتح مجاني</div>
     <div style="font-family:'Cairo',sans-serif;font-size:18px;font-weight:700;color:#1a73e8;margin-bottom:6px">طوّر مسيرتك المهنية</div>
     <div style="font-size:13px;color:#444;margin-bottom:12px;line-height:1.5">اكتشف أفضل الفرص الوظيفية في السوق</div>
     <div style="background:#1a73e8;color:white;padding:8px 20px;border-radius:20px;display:inline-block;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600">اعرف أكثر</div>
@@ -983,7 +983,7 @@ function renderSet(){
   var l=(userName||'م').charAt(0),av=document.getElementById('set-av'),nm=document.getElementById('set-nm'),inp=document.getElementById('set-inp'),st=document.getElementById('set-stats'),ul=document.getElementById('set-unlocked');
   if(av)av.textContent=l;if(nm)nm.textContent=userName||'مستخدم';if(inp)inp.value=userName||'';
   if(st){var items=[{icon:'description',val:cvList.length,lbl:'سيرة'},{icon:'school',val:cv.education.length,lbl:'مؤهل'},{icon:'work',val:cv.experience.length,lbl:'خبرة'}];st.innerHTML=items.map(function(x){return'<div style="background:var(--scl);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--ov)"><span class="material-symbols-outlined fi" style="color:var(--p);font-size:22px;display:block;margin-bottom:3px">'+x.icon+'</span><div style="font-family:\'Cairo\',sans-serif;font-size:18px;font-weight:700;color:var(--p)">'+x.val+'</div><div style="font-size:11px;color:var(--onv)">'+x.lbl+'</div></div>'}).join('')}
-  if(ul){var cnt=unlocked.length;ul.innerHTML=cnt?'<div style="font-size:13px;color:var(--onv);margin-bottom:8px">فتحت <strong style="color:var(--p)">'+cnt+'</strong> قالباً مدفوعاً</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+unlocked.map(function(id){var t=getTpl(id);return'<span style="background:var(--sc);color:var(--osc);padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700">'+t.n+'</span>'}).join('')+'</div>':'<div style="font-size:13px;color:var(--onv)">لم تفتح أي قالب مدفوع بعد. شاهد الإعلانات للحصول على المزيد!</div>'}
+  if(ul){var cnt=unlocked.length;ul.innerHTML=cnt?'<div style="font-size:13px;color:var(--onv);margin-bottom:8px">فتحت <strong style="color:var(--p)">'+cnt+'</strong> قالباً مدفوعاً</div><div style="display:flex;flex-wrap:wrap;gap:6px">'+unlocked.map(function(id){var t=getTpl(id);return'<span style="background:var(--sc);color:var(--osc);padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700">'+t.n+'</span>'}).join('')+'</div>':'<div style="font-size:13px;color:var(--onv)">لم تفتح أي قالب مدفوع بعد. افتح المزيد بالانتظار من شاشة القوالب!</div>'}
   // Restore notification settings
   loadNotifUI();
 }

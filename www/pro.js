@@ -85,6 +85,7 @@ function restore(){
 function fnv(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h+((h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24)))>>>0; } return h>>>0; }
 function codeSig(type, body){ return ('0000'+fnv(CFG.codeSalt+'|'+type+'|'+body).toString(36).toUpperCase()).slice(-5); }
 function redeem(raw){
+  if(isPro() && getPro().source==='store') return 'store';
   var c = String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
   var m = c.match(/^SIRA-([MY])-([A-Z0-9]{6})-([A-Z0-9]{5})$/);
   if(!m || codeSig(m[1],m[2])!==m[3]) return false;
@@ -347,7 +348,7 @@ window.renderTpl = function(){
   else if(tplCat!=='all') list=list.filter(function(t){return t.c===tplCat;});
   if(search) list=list.filter(function(t){return t.n.indexOf(search)>=0||t.desc.indexOf(search)>=0||(CAT_LBL[t.c]||'').indexOf(search)>=0;});
   if(tplCat==='all') list.sort(function(a,b){ return (b.f?2:b.pro?1:0)-(a.f?2:a.pro?1:0); });
-  var banner = (!isPro() && (tplCat==='all'||tplCat==='vip')) ? '<div class="pro-banner" style="grid-column:1/-1;margin-bottom:0" onclick="openPaywall(\'tpl\')"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>'+NEW_T.length+' قالب فاخر حصري لمشتركي برو</h3><p>افتح كل القوالب ('+T.length+' قالب) فوراً وبدون إعلانات، مع تخصيص الألوان.</p></div>' : '';
+  var banner = (!isPro() && (tplCat==='all'||tplCat==='vip')) ? '<div class="pro-banner" style="grid-column:1/-1;margin-bottom:0" onclick="openPaywall(\'tpl\')"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>'+NEW_T.length+' قالب فاخر حصري لمشتركي برو</h3><p>افتح كل القوالب ('+T.length+' قالب) فوراً بدون انتظار، مع تخصيص الألوان.</p></div>' : '';
   el.innerHTML = banner + (list.length ? list.map(tplCard).join('') : '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--onv)">لا توجد قوالب مطابقة</div>');
 };
 
@@ -646,7 +647,7 @@ function renderPro(){
   var el=$('pw-body'); if(!el) return;
   var p=getPro(), act=isPro();
   var feats=[
-    ['style','+'+NEW_T.length+' قالب سيرة فاخر','كل القوالب ('+T.length+') بدون إعلانات'],
+    ['style','+'+NEW_T.length+' قالب سيرة فاخر','كل القوالب ('+T.length+') بدون انتظار'],
     ['mail',''+LT.length+' قالب خطاب رسمي','تقديم، استقالة، توصية، إجازة، ترقية...'],
     ['sticky_note_2',NT.length+' قالب ملاحظات ذكية','تحضير مقابلات، متتبع وظائف، خطط...'],
     ['insights','محلل السيرة ATS الكامل','نصائح دقيقة ترفع فرص قبولك'],
@@ -656,7 +657,7 @@ function renderPro(){
     ['all_inclusive','سير وملاحظات بلا حدود','بدلاً من '+CFG.freeCvLimit+' سير و'+CFG.freeNoteLimit+' ملاحظات'],
     ['verified','تصدير بدون علامة مائية','PDF و Word بمظهر احترافي نظيف']
   ];
-  var cmp=[['قوالب السيرة','5 + 25 بإعلان','الكل ('+T.length+')'],['قوالب الخطابات','3',''+LT.length],['قوالب الملاحظات','3',''+NT.length],['عدد السير',''+CFG.freeCvLimit,'∞'],['محلل ATS','النتيجة فقط','كامل'],['العبارات الجاهزة','محدودة','كاملة'],['السيرة بالإنجليزية','✕','✓'],['تخصيص الألوان','✕','✓'],['العلامة المائية','موجودة','بدون'],['الإعلانات','موجودة','بدون']];
+  var cmp=[['قوالب السيرة','5 + 25 بالانتظار','الكل ('+T.length+')'],['قوالب الخطابات','3',''+LT.length],['قوالب الملاحظات','3',''+NT.length],['عدد السير',''+CFG.freeCvLimit,'∞'],['محلل ATS','النتيجة فقط','كامل'],['العبارات الجاهزة','محدودة','كاملة'],['السيرة بالإنجليزية','✕','✓'],['تخصيص الألوان','✕','✓'],['العلامة المائية','موجودة','بدون']];
   var head = '<div class="pw-hero"><div class="pw-crown">'+ic('workspace_premium','fi')+'</div><h1>سيرة برو</h1><p>'+(pwReason&&REASONS[pwReason]&&!act?'<b style="color:#f6d58e">'+REASONS[pwReason]+'</b><br>':'')+'كل ما تحتاجه للحصول على وظيفة أحلامك<br>في تطبيق واحد — بخصوصية تامة وبدون إنترنت</p></div>';
   if(act){
     el.innerHTML = head + '<div class="pw-active">'+ic('verified','fi').replace('">','" style="font-size:36px;display:block;margin:0 auto 6px">')+'<b>أنت مشترك في سيرة برو 🎉</b><div style="font-size:12px">'+planLabel(p)+(p.expires?' — صالح حتى '+fmtDate(p.expires):' — يتجدد تلقائياً عبر Google Play')+'</div></div>'
@@ -691,6 +692,7 @@ window.proRedeem=function(){
   var r=redeem(($('code-inp')||{}).value);
   if(r===true){ closeM('code'); $('code-inp').value=''; toast('تم تفعيل سيرة برو 🎉'); renderPro(); }
   else if(r==='used') toast('هذا الكود مستخدم مسبقاً على هذا الجهاز');
+  else if(r==='store') toast('أنت مشترك بالفعل عبر متجر Google Play — لا حاجة لكود');
   else toast('الكود غير صحيح — تأكد من كتابته كما هو');
 };
 
@@ -708,7 +710,7 @@ function renderTools(){ var g=$('tools-grid'); if(g) g.innerHTML=toolsGrid(); va
 function bannerHtml(compact){
   if(isPro()){ var p=getPro(); return '<div class="pro-banner active" onclick="openPaywall()"><span class="pro-tag">'+ic('verified','fi')+'PRO</span><h3>أنت مشترك في سيرة برو</h3><p>'+planLabel(p)+(p.expires?' · حتى '+fmtDate(p.expires):'')+' — جميع الميزات مفتوحة.</p></div>'; }
   if(compact) return '<div class="pro-banner slim" onclick="openPaywall()"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>افتح كل الأدوات والقوالب</h3><span class="cta">'+(CFG.trialDays?'جرّب '+CFG.trialDays+' أيام مجاناً':'اشترك الآن')+' '+ic('arrow_back')+'</span></div>';
-  return '<div class="pro-banner" onclick="openPaywall()"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>ارتقِ إلى سيرة برو</h3><p>'+T.length+' قالب سيرة · '+LT.length+' خطاب رسمي · '+NT.length+' قالب ملاحظات · محلل ATS · بدون إعلانات أو علامة مائية</p><span class="cta">'+(CFG.trialDays?'جرّب '+CFG.trialDays+' أيام مجاناً':'اشترك الآن')+' '+ic('arrow_back')+'</span></div>';
+  return '<div class="pro-banner" onclick="openPaywall()"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>ارتقِ إلى سيرة برو</h3><p>'+T.length+' قالب سيرة · '+LT.length+' خطاب رسمي · '+NT.length+' قالب ملاحظات · محلل ATS · بدون علامة مائية</p><span class="cta">'+(CFG.trialDays?'جرّب '+CFG.trialDays+' أيام مجاناً':'اشترك الآن')+' '+ic('arrow_back')+'</span></div>';
 }
 
 function inject(){
