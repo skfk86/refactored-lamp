@@ -104,7 +104,8 @@ var CAIRO = "font-family:'Cairo',sans-serif;";
 function ic(n, extra){ return '<span class="material-symbols-outlined'+(extra?' '+extra:'')+'">'+n+'</span>'; }
 function proTag(){ return '<span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span>'; }
 function topbar(title, back){
-  return '<header class="topbar"><div style="display:flex;align-items:center;gap:9px"><button class="ibtn" onclick="'+(back||'goBack()')+'">'+ic('arrow_forward')+'</button><span class="brand">'+title+'</span></div><div id="tb-'+Math.random().toString(36).slice(2,6)+'"></div></header>';
+  if(back===null) return '<header class="topbar"><span class="brand">'+title+'</span></header>';
+  return '<header class="topbar"><button class="ibtn" onclick="'+(back||'goBack()')+'">'+ic('arrow_forward')+'</button><span class="brand" style="flex:1">'+title+'</span></header>';
 }
 function navHtml(active){
   var it = [['s-home','dashboard','الرئيسية'],['s-docs','description','المستندات'],['s-tpl','style','القوالب'],['s-tools','apps','الأدوات'],['s-set','settings','الإعدادات']];
@@ -713,7 +714,7 @@ function bannerHtml(compact){
 function inject(){
   // شاشات جديدة
   addScreen('s-pro', '<header class="topbar" style="background:transparent;border:none;box-shadow:none;position:absolute;top:0;left:0;right:0;z-index:5"><div></div><button class="ibtn" style="color:#fff;background:rgba(255,255,255,.08)" onclick="goBack()">'+ic('close')+'</button></header><div class="sb" id="pw-body" style="padding-top:30px"></div><div class="pw-foot" id="pw-foot"></div>');
-  addScreen('s-tools', topbar('الأدوات',"G('s-home')")+'<div class="sb pat" style="padding:16px 18px 10px"><div id="tools-pro"></div><div class="sec-h"><h2>كل الأدوات</h2></div><div class="tgrid" id="tools-grid"></div></div>'+navHtml('s-tools'));
+  addScreen('s-tools', topbar('الأدوات',null)+'<div class="sb pat" style="padding:16px 18px 10px"><div id="tools-pro"></div><div class="sec-h"><h2>كل الأدوات</h2></div><div class="tgrid" id="tools-grid"></div></div>'+navHtml('s-tools'));
   addScreen('s-letters', topbar('الخطابات',"G('s-tools')")+'<div class="sb pat" style="padding:14px 16px 20px"><div class="tip" style="margin-bottom:14px">'+ic('lightbulb','fi').replace('">','" style="color:var(--s);font-size:18px">')+'<p style="font-size:12px;color:var(--onv);line-height:1.65">اختر قالباً، املأ الحقول، وستُكتب الصياغة الرسمية تلقائياً مع بياناتك من سيرتك الذاتية.</p></div><div id="lt-list"></div></div>'+navHtml('s-tools'));
   addScreen('s-letter', topbar('<span id="lt-title">خطاب</span>',"G('s-letters',true)")+'<div class="sb" style="padding:14px 16px" id="lt-edit"></div><div class="ffoot"><div style="display:flex;gap:8px"><button class="btnp" style="flex:1" onclick="proLt.print()">'+ic('picture_as_pdf')+'PDF</button><button class="btno" style="width:auto;padding:0 14px" onclick="proLt.word()">'+ic('article')+'Word</button><button class="btno" style="width:auto;padding:0 14px" onclick="proLt.copy()">'+ic('content_copy')+'</button><button class="btno" style="width:auto;padding:0 14px" onclick="proLt.save()">'+ic('save')+'</button></div></div>');
   addScreen('s-notes', topbar('الملاحظات',"G('s-tools')")+'<div class="sb pat" style="padding:14px 16px 20px"><input id="nt-q" class="fld" placeholder="ابحث في ملاحظاتك..." style="margin-bottom:14px" oninput="proRenderNotes()"/><div class="sec-h"><h2>ملاحظاتي</h2><span id="nt-cnt" style="font-size:12px;color:var(--onv)"></span></div><div id="nt-list" style="margin-bottom:18px"></div><div class="sec-h"><h2>ابدأ من قالب</h2></div><div class="tgrid" id="nt-tpls"></div></div>'+navHtml('s-tools'));
