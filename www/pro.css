@@ -155,7 +155,9 @@ body{background:#f4f6fa}
 .phr .act button .material-symbols-outlined{font-size:16px}
 
 /* ── Customizer (preview) ───────────────────── */
-.cust{background:#fff;border:1px solid rgba(11,27,51,.08);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--sh1)}
-.cust .row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto}
-.cust .sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.12);cursor:pointer}
+.cust{background:#fff;border:1px solid rgba(11,27,51,.08);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh1)}
+.cust .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cust .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.12);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .12s}
+.cust .sw:active{transform:scale(.9)}
+.cust .sw .material-symbols-outlined{font-size:16px}
 .cust .sw.on{box-shadow:0 0 0 2.5px var(--p)}

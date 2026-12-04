@@ -763,14 +763,17 @@ function inject(){
 }
 window.proRenderNotes=renderNotes;
 
-var SW=['#d4a24c','#e11d48','#2563eb','#16a34a','#7c3aed','#ea580c','#0891b2','#db2777','#65a30d','#111827'];
-var SWP=['#002045','#0f172a','#14532d','#7f1d1d','#4c1d95','#0c4a6e','#3f3f46','#78350f'];
+var SW=['#d4a24c','#b7791f','#c2410c','#be123c','#9f1239','#6d28d9','#1d4ed8','#0e7490','#047857','#334155'];
+var SWP=['#002045','#0f172a','#1e293b','#422006','#3f1d0f','#1e3a2f','#1c1917','#064e3b'];
+function swRow(label, arr, sel, key){
+  return '<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:var(--onv);margin-bottom:7px">'+label+'</div><div class="row">'+arr.map(function(s){return '<span class="sw'+(sel===s?' on':'')+'" style="background:'+s+'" onclick="proCust(\''+key+'\',\''+s+'\')">'+(sel===s?ic('check'):'')+'</span>';}).join('')+'</div></div>';
+}
 function renderCust(){
   var el=$('cust'); if(!el) return;
   var c=cv.custom||{}, pro=isPro();
-  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span style="'+CAIRO+'font-weight:700;font-size:13px;color:var(--p);display:flex;align-items:center;gap:5px">'+ic('palette','fi').replace('">','" style="font-size:18px;color:var(--s)">')+'تخصيص الألوان</span>'+(pro?(c.a||c.p?'<button class="fchip" onclick="proCust(\'reset\')">الافتراضي</button>':''):proTag())+'</div>'
-   +'<div class="row" style="margin-bottom:8px"><span style="font-size:11px;color:var(--onv);width:52px">المميز</span>'+SW.map(function(s){return '<span class="sw'+(c.a===s?' on':'')+'" style="background:'+s+'" onclick="proCust(\'a\',\''+s+'\')"></span>';}).join('')+'</div>'
-   +'<div class="row"><span style="font-size:11px;color:var(--onv);width:52px">الرئيسي</span>'+SWP.map(function(s){return '<span class="sw'+(c.p===s?' on':'')+'" style="background:'+s+'" onclick="proCust(\'p\',\''+s+'\')"></span>';}).join('')+'</div>';
+  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="'+CAIRO+'font-weight:700;font-size:13px;color:var(--p);display:flex;align-items:center;gap:5px">'+ic('palette','fi').replace('">','" style="font-size:18px;color:var(--s)">')+'تخصيص الألوان</span>'+(pro?(c.a||c.p?'<button class="fchip" onclick="proCust(\'reset\')">الافتراضي</button>':''):proTag())+'</div>'
+   +swRow('لون التمييز', SW, c.a, 'a')
+   +swRow('اللون الرئيسي', SWP, c.p, 'p');
 }
 window.proCust=function(k,v){
   if(!gate('custom')) return;
