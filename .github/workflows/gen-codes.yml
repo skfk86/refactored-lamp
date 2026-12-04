@@ -1,0 +1,71 @@
+name: توليد أكواد سيرة برو
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: 'نوع الاشتراك'
+        required: true
+        default: 'سنوي'
+        type: choice
+        options:
+          - 'سنوي'
+          - 'شهري'
+      count:
+        description: 'عدد الأكواد (1 إلى 200)'
+        required: true
+        default: '10'
+      note:
+        description: 'ملاحظة للتذكير (اختياري، مثلاً اسم العميل)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse on public repository
+        if: ${{ !github.event.repository.private }}
+        run: |
+          echo "::error::المستودع عام — أي شخص يمكنه رؤية الأكواد والكلمة السرية. اجعله خاصاً أولاً: Settings ← General ← Danger Zone ← Change visibility ← Private"
+          exit 1
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate codes
+        env:
+          SIRA_CODE_SALT: ${{ secrets.SIRA_CODE_SALT }}
+          CODE_TYPE: ${{ inputs.type }}
+          CODE_COUNT: ${{ inputs.count }}
+          CODE_NOTE: ${{ inputs.note }}
+        run: |
+          if [ -z "$SIRA_CODE_SALT" ]; then
+            echo "::error::أضف الكلمة السرية أولاً في Settings ← Secrets and variables ← Actions باسم SIRA_CODE_SALT"
+            exit 1
+          fi
+          if ! [[ "$CODE_COUNT" =~ ^[0-9]+$ ]] || [ "$CODE_COUNT" -lt 1 ] || [ "$CODE_COUNT" -gt 200 ]; then
+            echo "::error::العدد يجب أن يكون رقماً من 1 إلى 200"
+            exit 1
+          fi
+          if [ "$CODE_TYPE" = "سنوي" ]; then T=Y; else T=M; fi
+          CODES=$(node scripts/gen-code.js "$T" "$CODE_COUNT")
+          {
+            echo "## أكواد سيرة برو — اشتراك $CODE_TYPE ($CODE_COUNT)"
+            [ -n "$CODE_NOTE" ] && echo "**ملاحظة:** $CODE_NOTE"
+            echo "التاريخ: $(date -u +%Y-%m-%d)"
+            echo ""
+            echo '```'
+            echo "$CODES"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "تم توليد $CODE_COUNT كود. افتح صفحة هذا التشغيل (Summary) لنسخها."
