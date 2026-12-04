@@ -35,6 +35,10 @@ body{background:#f4f6fa}
 
 /* ── Home: pro banner ───────────────────────── */
 .pro-banner{position:relative;overflow:hidden;border-radius:20px;padding:18px;margin-bottom:18px;background:var(--grad);color:#fff;box-shadow:var(--sh2);cursor:pointer}
+.pro-banner.slim{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pro-banner.slim h3{font-size:14px;margin:0}
+.pro-banner.slim .pro-tag{position:static;margin-bottom:0}
+.pro-banner.slim .cta{font-size:12px;white-space:nowrap;margin-top:0;padding:7px 12px}
 .pro-banner::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,213,142,.35),transparent 70%);top:-90px;left:-70px}
 .pro-banner::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l20 20-20 20L0 20z' fill='%23ffffff' fill-opacity='.04'/%3E%3C/svg%3E")}
 .pro-banner>*{position:relative;z-index:1}
@@ -108,7 +112,7 @@ body{background:#f4f6fa}
 .lt-ic .material-symbols-outlined{font-size:22px}
 .lt-t{font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:var(--p)}
 .lt-d{font-size:11px;color:var(--onv);margin-top:1px;line-height:1.5}
-.paper{background:#fff;border-radius:14px;box-shadow:var(--sh2);border:1px solid rgba(11,27,51,.08);padding:26px 22px;font-family:'Tajawal',sans-serif;color:#1f2937;line-height:1.95;font-size:13px;direction:rtl;text-align:right;white-space:pre-wrap;position:relative}
+.paper{background:#fff;border-radius:14px;box-shadow:var(--sh2);border:1px solid rgba(11,27,51,.08);padding:26px 22px;font-family:'Tajawal',sans-serif;color:#1f2937;line-height:1.55;font-size:13px;direction:rtl;text-align:right;white-space:pre-wrap;position:relative}
 .paper .lh{border-bottom:2px solid var(--p);padding-bottom:10px;margin-bottom:14px;white-space:normal}
 .paper .lh b{font-family:'Cairo',sans-serif;font-size:16px;color:var(--p);display:block}
 .paper .lh span{font-size:11px;color:#6b7280}

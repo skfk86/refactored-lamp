@@ -1,6 +1,6 @@
 {
 	"appId": "sd.sira.app",
-	"appName": "سيرة",
+	"appName": "سيرتي",
 	"webDir": "www",
 	"bundledWebRuntime": false,
 	"server": {

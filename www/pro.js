@@ -696,16 +696,17 @@ window.proRedeem=function(){
 /* ═══════════════════════════ 8) مركز الأدوات + حقن الواجهات ═══════════════════════════ */
 function tcard(fn, icn, col, t, d, pro){ return '<button class="tcard" onclick="'+fn+'">'+(pro&&!isPro()?proTag():'')+'<div class="ic" style="background:'+col+'1a">'+ic(icn,'fi').replace('">','" style="color:'+col+'">')+'</div><div><div class="tt">'+t+'</div><div class="ds">'+d+'</div></div></button>'; }
 function toolsGrid(){
-  return tcard("newCV()",'description','#b7791f','سيرة ذاتية',T.length+' قالب احترافي')
-   + tcard("G('s-letters')",'mail','#2563eb','الخطابات',LT.length+' قالب رسمي جاهز')
-   + tcard("G('s-notes')",'sticky_note_2','#16a34a','الملاحظات',NT.length+' قالب منظم')
-   + tcard("G('s-cert')",'workspace_premium','#7c3aed','الشهادات','خبرة، تقدير، دورات')
-   + tcard("G('s-an')",'insights','#dc2626','محلل السيرة','تقييم ATS ونصائح',1)
-   + tcard("G('s-ph')",'auto_awesome','#d97706','عبارات احترافية','ملخصات وإنجازات جاهزة',1);
+  return tcard("newCV()",'description','#002045','سيرة ذاتية',T.length+' قالب احترافي')
+   + tcard("G('s-letters')",'mail','#1f6f78','الخطابات',LT.length+' قالب رسمي جاهز')
+   + tcard("G('s-notes')",'sticky_note_2','#775a19','الملاحظات',NT.length+' قالب منظم')
+   + tcard("G('s-cert')",'workspace_premium','#6b4226','الشهادات','خبرة، تقدير، دورات')
+   + tcard("G('s-an')",'insights','#8a3b2b','محلل السيرة','تقييم ATS ونصائح',1)
+   + tcard("G('s-ph')",'auto_awesome','#a3792f','عبارات احترافية','ملخصات وإنجازات جاهزة',1);
 }
-function renderTools(){ var g=$('tools-grid'); if(g) g.innerHTML=toolsGrid(); var b=$('tools-pro'); if(b) b.innerHTML=bannerHtml(); }
-function bannerHtml(){
+function renderTools(){ var g=$('tools-grid'); if(g) g.innerHTML=toolsGrid(); var b=$('tools-pro'); if(b) b.innerHTML=bannerHtml(true); }
+function bannerHtml(compact){
   if(isPro()){ var p=getPro(); return '<div class="pro-banner active" onclick="openPaywall()"><span class="pro-tag">'+ic('verified','fi')+'PRO</span><h3>أنت مشترك في سيرة برو</h3><p>'+planLabel(p)+(p.expires?' · حتى '+fmtDate(p.expires):'')+' — جميع الميزات مفتوحة.</p></div>'; }
+  if(compact) return '<div class="pro-banner slim" onclick="openPaywall()"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>افتح كل الأدوات والقوالب</h3><span class="cta">'+(CFG.trialDays?'جرّب '+CFG.trialDays+' أيام مجاناً':'اشترك الآن')+' '+ic('arrow_back')+'</span></div>';
   return '<div class="pro-banner" onclick="openPaywall()"><span class="pro-tag">'+ic('workspace_premium','fi')+'PRO</span><h3>ارتقِ إلى سيرة برو</h3><p>'+T.length+' قالب سيرة · '+LT.length+' خطاب رسمي · '+NT.length+' قالب ملاحظات · محلل ATS · بدون إعلانات أو علامة مائية</p><span class="cta">'+(CFG.trialDays?'جرّب '+CFG.trialDays+' أيام مجاناً':'اشترك الآن')+' '+ic('arrow_back')+'</span></div>';
 }
 
