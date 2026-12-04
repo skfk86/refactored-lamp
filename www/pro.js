@@ -183,7 +183,7 @@ function secT(title, ac, fp, style){ // عنوان قسم بخط سفلي
   return '<h2 style="'+CAIRO+'font-size:'+(fp?'11.5px':'13px')+';font-weight:800;margin:0 0 7px;display:flex;align-items:center;gap:8px;'+(style||'')+'">'+esc(title)+'<span style="flex:1;height:1.5px;background:'+hx(ac,.45)+'"></span></h2>';
 }
 function blk(title, html, ac, fp, style){ return html ? '<div style="margin-bottom:'+(fp?'10px':'13px')+'">'+secT(title,ac,fp,style)+html+'</div>' : ''; }
-function sumP(d, fp){ return d.summary ? '<p style="font-size:'+(fp?'10.5px':'11.5px')+';opacity:.78;line-height:1.75;margin:0">'+esc(d.summary)+'</p>' : ''; }
+function sumP(d, fp){ return d.summary ? '<p style="font-size:'+(fp?'10.5px':'11.5px')+';opacity:.78;line-height:1.75;margin:0">'+escBdi(d.summary)+'</p>' : ''; }
 function tlExp(d, fp, ac){
   return d.experience.map(function(e){
     return '<div style="display:flex;gap:10px;margin-bottom:9px">'
@@ -192,7 +192,7 @@ function tlExp(d, fp, ac){
       +'<span style="position:absolute;right:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:'+ac+'"></span>'
       +'<div style="'+CAIRO+'font-weight:700;font-size:'+(fp?'11px':'12px')+'">'+esc(e.title)+'</div>'
       +'<div style="font-size:'+(fp?'10px':'11px')+';font-weight:600;color:'+ac+'">'+esc(e.company)+'</div>'
-      +(e.description?'<p style="font-size:'+(fp?'9.5px':'10.5px')+';opacity:.7;margin:3px 0 0;line-height:1.6">'+esc(e.description)+'</p>':'')
+      +(e.description?'<p style="font-size:'+(fp?'9.5px':'10.5px')+';opacity:.7;margin:3px 0 0;line-height:1.6">'+escBdi(e.description)+'</p>':'')
       +'</div></div>';
   }).join('');
 }
